@@ -8,7 +8,7 @@ import sympy as sp
 from pendulum_lab import data, features
 from pendulum_lab.adapters import sindy_adapter
 from pendulum_lab.contracts import ContractError
-from pendulum_lab.expressions import parse, predict
+from pendulum_lab.expressions import FUNCTIONS, SYMBOLS, parse, predict
 
 CFG_PATH = "configs/experiment.yaml"
 PILOT = "data/pilot/c00/seed999"
@@ -93,3 +93,9 @@ def test_constant_gives_one_number_per_row(validation):
     out = predict(parse("3"), theta, v)
     assert out.shape == theta.shape
     assert np.all(out == 3.0)
+
+def test_vocabulary_matches_config():
+    cfg = data.load_config(CFG_PATH)
+    assert set(FUNCTIONS) - {"pi"} == set(cfg["selection"]["allowed_functions"])
+    assert set(SYMBOLS) == set(cfg["selection"]["allowed_symbols"])
+

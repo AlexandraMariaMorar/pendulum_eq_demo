@@ -19,9 +19,10 @@ SYMBOLS = {"theta": THETA, "v": V}
 FUNCTIONS = {
     "sin": sp.sin, "cos": sp.cos, "tan": sp.tan,
     "asin": sp.asin, "acos": sp.acos, "atan": sp.atan,
-    "exp": sp.exp, "log": sp.log, "sqrt": sp.sqrt, "Abs": sp.Abs,
+    "exp": sp.exp, "log": sp.log, "sqrt": sp.sqrt, "tanh": sp.tanh,
     "pi": sp.pi,
 }
+
 
 _PARSER_GLOBALS = {
     "Integer": sp.Integer, "Float": sp.Float, "Rational": sp.Rational,
