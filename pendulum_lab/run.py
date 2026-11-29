@@ -22,9 +22,11 @@ CONFIG = "configs/experiment.yaml"
 
 
 def planned_runs(cfg):
-    """Every (condition, seed, method) of the benchmark, each exactly once, in a fixed order."""
+    """Every (condition, seed, method) exactly once; fallback conditions first."""
+    first = cfg["fallback_conditions"]
+    order = first + [c for c in cfg["conditions"] if c not in first]
     return [(cond, seed, method)
-            for cond in cfg["conditions"]
+            for cond in order
             for seed in cfg["seeds"]["repetitions"]
             for method in cfg["methods"]]
 
