@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "4.428927763863506e-14*(1) + -1.0183140292122359e-13*(theta) + -0.19999999999999937*(v) + -1.5255161276255466e-14*(theta**2) + -3.7144575218087483e-16*(theta*v) + 1.1022030196672266e-16*(v**2) + 1.3056433877470528e-14*(theta**3) + 1.9395751379661964e-16*(theta**2*v) + -2.4123970771158285e-16*(theta*v**2) + -3.999999999999888*(sin(theta)) + -4.894360962314934e-14*(cos(theta)) + -3.8363584883526306e-15*(sin(2*theta)) + 5.173890606941318e-15*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.358385699629691e-16,
+      "complexity": 38,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}
