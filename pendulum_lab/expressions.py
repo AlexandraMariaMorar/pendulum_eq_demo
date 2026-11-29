@@ -75,3 +75,13 @@ intput: theta = [-1.0, -0.5, 0.0,0.5,1.0] 5 angles
         v = [-2.0, -1.0, 0.0, 1.0, 2.0]   5 speeds
 eq : -4 * sin(theta) - 0.2*v => out: [3.766, 2.118 , 0. 0 , -2.118,-3.766] 5 predicted accelerations
 """
+#among the most accurate candidates, pick the one with the fewest operations
+def complexity(expr: sp.Expr) -> int:
+    """Operation count after the common simplification rule, the same for both methods."""
+    return int(sp.count_ops(sp.simplify(expr)))
+
+"""One limitation
+simplify is a best effort, not a guarantee. SymPy tries many rewriting tricks but may not find the very simplest form of an unusual equation. 
+That's acceptable because the same rule applies to both methods, which is what the plan asks for ("a common simplification rule"). It can also be slow on very long equations. 
+That's why the config has a 60-second selection limit, which run.py will enforce later.
+"""
