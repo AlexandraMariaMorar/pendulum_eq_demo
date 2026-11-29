@@ -67,7 +67,9 @@ aifeynman:
   allowed_operators_must_include: [sin]
   package: null
   commit: null
-  settings: {}
+  python: .venv-aifeynman/bin/python
+  settings: {threads: 1, bf_try_time: 30, ops_file: 14ops.txt, polyfit_deg: 3, nn_epochs: 500, test_percentage: 20}
+
 
 selection:
   tolerance_abs: 0.001
