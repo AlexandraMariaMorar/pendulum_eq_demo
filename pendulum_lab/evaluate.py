@@ -68,7 +68,7 @@ def run_selection(candidates_path, validation_path, selection_cfg, out_path):
 def structure(expr):
     """Is expr exactly c1*sin(theta) + c2*v? Returns (status, a, b) where expr = -a*sin(theta) - b*v."""
     try:
-        terms = sp.Add.make_args(sp.expand(sp.simplify(expr)))
+        terms = sp.Add.make_args(sp.expand(sp.N(sp.simplify(expr))))
     except Exception:
         return "unresolved", None, None
     coefs = {}

@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "1.3628606989469516e-14*(1) + -1.427836325634234e-13*(theta) + -0.19999999999999996*(v) + -5.312106389496611e-15*(theta**2) + 1.7317886350831927e-16*(v**2) + 1.755489562555948e-14*(theta**3) + -4.329368708471271e-17*(theta**2*v) + 9.508931602718705e-17*(theta*v**2) + -3.9999999999998446*(sin(theta)) + -1.4451561543317038e-14*(cos(theta)) + -7.383688413146777e-15*(sin(2*theta)) + 1.169342955053914e-15*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.65637931615823e-16,
+      "complexity": 35,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.20000000000000054*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 3.953263838982637e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.20000000000000054*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 3.953263838982637e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.20000000000000054*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 3.953263838982637e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.20000000000000054*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 3.953263838982637e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.20000000000000054*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 3.953263838982637e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}

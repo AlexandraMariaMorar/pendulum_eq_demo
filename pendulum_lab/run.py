@@ -2,6 +2,7 @@
 
     python -m pendulum_lab.run pilot     # c00, seed 999, both methods, pilot states
     python -m pendulum_lab.run batch     # all 42 benchmark runs, real test set
+    python -m pendulum_lab.run reevaluate  # redo only the evaluation of finished batch runs
 
 Finished runs are skipped, so running the same command again resumes.
 """
@@ -96,9 +97,23 @@ def main():
         for condition, seed, method in planned_runs(cfg):
             run_one(cfg, condition, seed, method, "data/benchmark",
                     "data/benchmark/test.npz", "results/benchmark")
+    elif mode == "reevaluate":
+        for condition, seed, method in planned_runs(cfg):
+            reevaluate(cfg, condition, seed, method, "data/benchmark",
+                       "data/benchmark/test.npz", "results/benchmark")
     else:
         print(__doc__)
 
+def reevaluate(cfg, condition, seed, method, data_dir, test_path, out_root):
+    """Redo only the evaluation of a finished run; fit and selection stay as they are."""
+    out = Path(out_root) / contracts.run_id(condition, method, seed)
+    selection = json.loads((out / "selection.json").read_text())
+    if selection["selected_candidate_id"] is None:
+        return
+    meta = json.loads((Path(data_dir) / condition / f"seed{seed}" / "metadata.json").read_text())
+    expression = next(r["expression"] for r in selection["candidates"] if r["selected"])
+    evaluate(expression, test_path, meta["scale_s"], cfg, out / "evaluation.json")
+    print(f"re-evaluated {out.name}")
 
 if __name__ == "__main__":
     main()

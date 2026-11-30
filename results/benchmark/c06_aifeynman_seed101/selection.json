@@ -1,0 +1,131 @@
+{
+  "selected_candidate_id": "aifeynman_row12",
+  "candidates": [
+    {
+      "candidate_id": "aifeynman_row0",
+      "expression": "tan(-3.331014416187+pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.021324239197627,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row1",
+      "expression": "atan(0.077579203948+cos(exp((pi-(theta/pi)))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.067405893988894,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row2",
+      "expression": "asin(-0.000079585786+sin((pi*(theta-1))))",
+      "valid": false,
+      "message": "asin(sin(pi*(theta - 1)) - 7.9585786e-5) gives non-finite predictions",
+      "validation_error": null,
+      "complexity": null,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row3",
+      "expression": "-0.005847208475+(theta*(-pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17681918474148567,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row4",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(tan(-3.141700506210+pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10904626049323726,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row5",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-1.000107677775+(sin(pi)+1))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.1090462675993786,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row6",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(log(0.999892328031+sin(pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10904626759974266,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row7",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(cos(-1.570796414218+pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10905065943820974,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row8",
+      "expression": "0.000058921485+(theta*(log(cos(cos(v)))-pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17522924891571276,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row9",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.024232575107+(v/(-pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.06451925582412385,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row10",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.367624367769+((v+pi))**(-1))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0529876113624935,
+      "complexity": 8,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row11",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(0.323767349564+((v-pi))**(-1))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0845706187790841,
+      "complexity": 8,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row12",
+      "expression": "(0.015067534491+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.032201865178+(v*cos((pi+(pi-sqrt(pi))))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.00816382105523011,
+      "complexity": 8,
+      "selected": true
+    },
+    {
+      "candidate_id": "aifeynman_row13",
+      "expression": "-0.180662804947*(v+(sin(theta)*(exp(pi)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.010506883588137814,
+      "complexity": 7,
+      "selected": false
+    }
+  ]
+}

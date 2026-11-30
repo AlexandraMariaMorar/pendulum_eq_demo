@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "4.275152247552115e-14*(1) + -2.0121404962017067e-13*(theta) + -0.20000000000000068*(v) + -1.4022941475790484e-14*(theta**2) + 4.102465417527981e-16*(theta*v) + -3.633839482226008e-16*(v**2) + 2.5720982688144247e-14*(theta**3) + -2.1358342662427236e-16*(theta**2*v) + 1.1204826290259741e-16*(theta*v**2) + 1.235319397707703e-16*(v**3) + -3.999999999999776*(sin(theta)) + -4.718608171021713e-14*(cos(theta)) + -9.354221491435413e-15*(sin(2*theta)) + 4.467649898656719e-15*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.439455550718974e-15,
+      "complexity": 41,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.19999999999999954*(v) + -3.9999999999999973*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.143301206433249e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.19999999999999954*(v) + -3.9999999999999973*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.143301206433249e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.19999999999999954*(v) + -3.9999999999999973*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.143301206433249e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.19999999999999954*(v) + -3.9999999999999973*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.143301206433249e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.19999999999999954*(v) + -3.9999999999999973*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.143301206433249e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}

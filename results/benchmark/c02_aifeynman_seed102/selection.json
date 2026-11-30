@@ -1,0 +1,104 @@
+{
+  "selected_candidate_id": "aifeynman_row10",
+  "candidates": [
+    {
+      "candidate_id": "aifeynman_row0",
+      "expression": "tan(0.052659932703*pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.02808174007693,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row1",
+      "expression": "acos(0.994937037528*cos(exp(theta)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.466439514745462,
+      "complexity": 4,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row2",
+      "expression": "asin(0.020221288825*pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.024175788136795,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row3",
+      "expression": "asin(-0.000040225018+cos(exp((cos((theta+1))+1))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.7388723948512141,
+      "complexity": 7,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row4",
+      "expression": "-0.008466248913+(theta*(-pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17945017249035272,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row5",
+      "expression": "asin(-0.003013268356+(-(theta+theta)))",
+      "valid": false,
+      "message": "-asin(2*theta + 0.003013268356) gives non-finite predictions",
+      "validation_error": null,
+      "complexity": null,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row6",
+      "expression": "3.953206539904*(-sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.11002613290888737,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row7",
+      "expression": "asin(1.230772601579*(theta*log((theta*theta))))",
+      "valid": false,
+      "message": "asin(1.230772601579*theta*log(theta**2)) gives non-finite predictions",
+      "validation_error": null,
+      "complexity": null,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row8",
+      "expression": "-4.001400400847*sin((theta+(v/exp(pi))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.037479505843816034,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row9",
+      "expression": "-0.172980552890*(v+(exp(pi)*sin(theta)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.024436643746705664,
+      "complexity": 7,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row10",
+      "expression": "-0.180744755394*(v+(sin(theta)*(exp(pi)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.022208436344026066,
+      "complexity": 7,
+      "selected": true
+    }
+  ]
+}
