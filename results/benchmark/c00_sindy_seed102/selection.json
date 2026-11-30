@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "-4.4567229219029174e-14*(1) + 2.462717251627197e-13*(theta) + -0.20000000000000046*(v) + 1.7487014821560226e-14*(theta**2) + 3.3373595671338406e-16*(theta*v) + -2.9916676480346587e-14*(theta**3) + 5.294952222313799e-16*(theta**2*v) + -1.4497926520855123e-16*(theta*v**2) + -4.000000000000272*(sin(theta)) + 4.7684252909422034e-14*(cos(theta)) + 1.2432599892234117e-14*(sin(2*theta)) + -3.675245999546913e-15*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.765161363696375e-16,
+      "complexity": 35,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.20000000000000015*(v) + -4.000000000000001*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.395488779672376e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}

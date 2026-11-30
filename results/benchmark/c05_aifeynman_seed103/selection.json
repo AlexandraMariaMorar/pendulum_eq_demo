@@ -1,0 +1,140 @@
+{
+  "selected_candidate_id": "aifeynman_row13",
+  "candidates": [
+    {
+      "candidate_id": "aifeynman_row0",
+      "expression": "(tan(-3.137753883608+pi))+(tan(-3.144412837897+pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0194355195410183,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row1",
+      "expression": "(tan(-3.137753883608+pi))+(atan(0.997179888163+cos(pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0194355205574563,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row2",
+      "expression": "(tan(-3.137753883608+pi))+(cos(-1.570796414218+pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0194691939580205,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row3",
+      "expression": "tan(-3.170726351450+pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0191859890241388,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row4",
+      "expression": "tan(-0.009273515964*pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0191859894585662,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row5",
+      "expression": "asin(-0.010585600296*pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0191676100261067,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row6",
+      "expression": "asin(-0.999898215961+(sin((pi*(theta+1)))+1))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.8385686735997862,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row7",
+      "expression": "-3.645915636380*theta",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17920068553087845,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row8",
+      "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(sqrt(0.022443581786+(sin(pi)/v)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.12671107566834983,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row9",
+      "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(cos(-1.570796414218+pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10882149196116737,
+      "complexity": 4,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row10",
+      "expression": "3.936260663122*(-sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10820792734740928,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row11",
+      "expression": "-0.014510188275+(theta*(log(cos(cos(v)))-pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17514071121778757,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row12",
+      "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(0.029025957222+(v/(-pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0644086192202418,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row13",
+      "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(0.014458900122+(v/(((-pi)-1)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0032926824207746724,
+      "complexity": 9,
+      "selected": true
+    },
+    {
+      "candidate_id": "aifeynman_row14",
+      "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-1.352945818999+sqrt((exp(sqrt((pi-v)))/pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0043393647020267415,
+      "complexity": 13,
+      "selected": false
+    }
+  ]
+}

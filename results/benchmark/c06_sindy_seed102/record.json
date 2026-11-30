@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pendulum-v1",
+  "condition_id": "c06",
+  "run_id": "c06_sindy_seed102",
+  "attempt_id": "c06_sindy_seed102_attempt1",
+  "method": "sindy",
+  "method_version": "pysindy 2.1.0",
+  "git_commit": "d97cde1f6c34763243867bb02529243beca58d0e",
+  "config_hash": "159bfb50471aae4d61f8d5becbcb26fe962de5057504ae512a75e4bd43349884",
+  "data_hash": "a51826e0e8953fdd87fad9428a3b1b2780b9bc6b5141ab56a7dd8005bc406dc2",
+  "data_seed": 102,
+  "model_seed": 1814710055,
+  "n": 600,
+  "noise": 0.0,
+  "hardware": "macOS-26.5.1-arm64-arm-64bit",
+  "fit_time": 0.006560917012393475,
+  "selection_time": 2.026758791995235,
+  "evaluation_time": 0.025158042029943317,
+  "selected_candidate_id": "sindy_t1",
+  "fit_status": "ok",
+  "evaluation_status": "ok"
+}

@@ -1,0 +1,68 @@
+{
+  "selected_candidate_id": "aifeynman_row5",
+  "candidates": [
+    {
+      "candidate_id": "aifeynman_row0",
+      "expression": "tan(-3.040102861215+pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0217356053741826,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row1",
+      "expression": "asin(0.007186946824*pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0197378700323623,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row2",
+      "expression": "(0.004502088337+(theta*(-pi)))+(tan(-0.000698806726+sin(pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17703620111049662,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row3",
+      "expression": "(0.013538653388+(sin(theta)*(((cos(pi)-1)-1)-1)))+(tan(-0.000698806726+sin(pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10896474733869144,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row4",
+      "expression": "-3.876680267931*sin(theta)",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10998910183343302,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row5",
+      "expression": "(0.013538653388+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.014688325873+(v/((((cos(pi)-1)-1)-1)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0005474532621945589,
+      "complexity": 6,
+      "selected": true
+    },
+    {
+      "candidate_id": "aifeynman_row6",
+      "expression": "(0.013685377154+(sin(theta)/(-cos(((pi)**(-1)+1)))))+(-0.014688325873+(v/((((cos(pi)-1)-1)-1)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0009147892895377447,
+      "complexity": 10,
+      "selected": false
+    }
+  ]
+}

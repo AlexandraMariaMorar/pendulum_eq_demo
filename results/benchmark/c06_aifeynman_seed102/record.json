@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pendulum-v1",
+  "condition_id": "c06",
+  "run_id": "c06_aifeynman_seed102",
+  "attempt_id": "c06_aifeynman_seed102_attempt1",
+  "method": "aifeynman",
+  "method_version": null,
+  "git_commit": "d97cde1f6c34763243867bb02529243beca58d0e",
+  "config_hash": "159bfb50471aae4d61f8d5becbcb26fe962de5057504ae512a75e4bd43349884",
+  "data_hash": "a51826e0e8953fdd87fad9428a3b1b2780b9bc6b5141ab56a7dd8005bc406dc2",
+  "data_seed": 102,
+  "model_seed": 1814710055,
+  "n": 600,
+  "noise": 0.0,
+  "hardware": "macOS-26.5.1-arm64-arm-64bit",
+  "fit_time": 1755.693,
+  "selection_time": 0.1246752500301227,
+  "evaluation_time": 0.029116999998223037,
+  "selected_candidate_id": "aifeynman_row12",
+  "fit_status": "ok",
+  "evaluation_status": "ok"
+}

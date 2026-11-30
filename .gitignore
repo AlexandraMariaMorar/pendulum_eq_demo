@@ -37,3 +37,9 @@ results/raw/
 .DS_Store
 .vscode/
 .idea/
+
+# AI Feynman scratch inside run folders (raw archive goes to the release)
+results/**/fit/input/
+results/**/fit/results/
+results/**/fit/*.dat
+results/**/fit/run_settings.json

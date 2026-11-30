@@ -1,0 +1,131 @@
+{
+  "selected_candidate_id": "aifeynman_row12",
+  "candidates": [
+    {
+      "candidate_id": "aifeynman_row0",
+      "expression": "atan(666.000000000000+(sin(pi))**(-1))",
+      "valid": false,
+      "message": "'atan(666.000000000000+(sin(pi))**(-1))' contains an infinite, undefined or complex value",
+      "validation_error": null,
+      "complexity": null,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row1",
+      "expression": "-0.019770959280*pi",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0191447185611346,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row2",
+      "expression": "tan(-3.203625352416+pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0191447187773437,
+      "complexity": 0,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row3",
+      "expression": "asin(-0.004116147827*pi)",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.0192949586464013,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row4",
+      "expression": "0.005929956119+(theta*(-pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17710002377888118,
+      "complexity": 2,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row5",
+      "expression": "asin(0.000079585786+sin((pi*(theta+1))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.8385693298976095,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row6",
+      "expression": "(0.006718670642+(sin(theta)*(((cos(pi)-1)-1)-1)))+(tan(-4.143489090315+(pi+1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10874067113220763,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row7",
+      "expression": "-3.953853419699*(sin(theta)-sin(pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.1080894678055685,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row8",
+      "expression": "-3.953853550448*sin((theta-sin(pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10808946762327763,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row9",
+      "expression": "-3.953853941971*sin(theta)",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10808946707747655,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row10",
+      "expression": "0.005067909438+(theta*(log(cos(cos(v)))-pi))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.17532310584728547,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row11",
+      "expression": "(0.006718670642+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.010748598881+(v/(-pi)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.06435101659687932,
+      "complexity": 6,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row12",
+      "expression": "(0.006718670642+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.006493764625+(v*log(cos(cos(sin(exp(pi)))))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.00011413361443229324,
+      "complexity": 10,
+      "selected": true
+    },
+    {
+      "candidate_id": "aifeynman_row13",
+      "expression": "(0.006718670642+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.006506948327+(v*(log(sqrt(pi))-(sqrt(pi)-1))))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.00011091573901362946,
+      "complexity": 11,
+      "selected": false
+    }
+  ]
+}

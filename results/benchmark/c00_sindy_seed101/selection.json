@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "-4.230820631990795e-14*(1) + -9.827756153527436e-14*(theta) + -0.1999999999999995*(v) + 1.479878458257031e-14*(theta**2) + -8.453832258469317e-16*(theta*v) + 1.2352577081634924e-14*(theta**3) + 4.895718008268448e-16*(theta**2*v) + 1.2653605290570163e-16*(v**3) + -3.9999999999998948*(sin(theta)) + 4.673308199188075e-14*(cos(theta)) + -2.626176540439545e-15*(sin(2*theta)) + -3.5814911928188796e-15*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 7.109803414423337e-16,
+      "complexity": 34,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.20000000000000007*(v) + -3.9999999999999982*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.665692915029148e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.20000000000000007*(v) + -3.9999999999999982*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.665692915029148e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.20000000000000007*(v) + -3.9999999999999982*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.665692915029148e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.20000000000000007*(v) + -3.9999999999999982*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.665692915029148e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.20000000000000007*(v) + -3.9999999999999982*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 4.665692915029148e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}

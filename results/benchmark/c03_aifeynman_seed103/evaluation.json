@@ -1,0 +1,38 @@
+{
+  "expression": "-0.180467632148*(v+(sin(theta)*(exp(pi)-1)))",
+  "structure": "established",
+  "a": 3.995678373554343,
+  "b": 0.180467632148,
+  "a_error": 0.0010804066114142863,
+  "b_error": 0.0976618392600001,
+  "recovered": false,
+  "acceleration_error": 0.01100463893524494,
+  "trajectories": [
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.06084304681386757,
+      "velocity_rmse": 0.09372212019835116
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.0488346042036286,
+      "velocity_rmse": 0.0387984150118218
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.0488346042036286,
+      "velocity_rmse": 0.0387984150118218
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.06084304681386757,
+      "velocity_rmse": 0.09372212019835116
+    }
+  ],
+  "mean_angle_error": 0.05483882550874808,
+  "success": false
+}

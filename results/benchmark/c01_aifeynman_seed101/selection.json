@@ -1,0 +1,41 @@
+{
+  "selected_candidate_id": "aifeynman_row3",
+  "candidates": [
+    {
+      "candidate_id": "aifeynman_row0",
+      "expression": "atan(666.000000000000+(sin(pi))**(-1))",
+      "valid": false,
+      "message": "'atan(666.000000000000+(sin(pi))**(-1))' contains an infinite, undefined or complex value",
+      "validation_error": null,
+      "complexity": null,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row1",
+      "expression": "0.003359763501+(sin((theta-pi))*(pi+1))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.11775901104503675,
+      "complexity": 4,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row2",
+      "expression": "(0.007974303886+(sin(theta)*(((cos(pi)-1)-1)-1)))+(tan(1.998936653538+(cos(pi)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.10852387799708221,
+      "complexity": 3,
+      "selected": false
+    },
+    {
+      "candidate_id": "aifeynman_row3",
+      "expression": "(0.007974303886+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-0.007824208380+(v/((((cos(pi)-1)-1)-1)-1)))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.004940070659215293,
+      "complexity": 5,
+      "selected": true
+    }
+  ]
+}

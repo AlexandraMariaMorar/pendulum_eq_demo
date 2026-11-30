@@ -1,0 +1,437 @@
+[
+  {
+    "candidate_id": "aifeynman_row0",
+    "raw_expression": "(tan(-3.137753883608+pi))+(tan(-3.144412837897+pi))",
+    "expression": "(tan(-3.137753883608+pi))+(tan(-3.144412837897+pi))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 0,
+      "solution_columns": {
+        "test_error": "30.517291056647267",
+        "mean_log2_error": "4.926775105979329",
+        "total_log2_error": "1478.0325317937989",
+        "complexity_bits": "36.56779249379978",
+        "error": "30.41634942759791"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row1",
+    "raw_expression": "(tan(-3.137753883608+pi))+(atan(0.997179888163+cos(pi)))",
+    "expression": "(tan(-3.137753883608+pi))+(atan(0.997179888163+cos(pi)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 1,
+      "solution_columns": {
+        "test_error": "30.51729093209518",
+        "mean_log2_error": "4.926775098755443",
+        "total_log2_error": "1478.0325296266328",
+        "complexity_bits": "36.56791631057863",
+        "error": "30.416349275296668"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row2",
+    "raw_expression": "(tan(-3.137753883608+pi))+(cos(-1.570796414218+pi))",
+    "expression": "(tan(-3.137753883608+pi))+(cos(-1.570796414218+pi))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 2,
+      "solution_columns": {
+        "test_error": "30.508545475419343",
+        "mean_log2_error": "4.926316547824973",
+        "total_log2_error": "1477.8949643474919",
+        "complexity_bits": "38.48189310220931",
+        "error": "30.40668317917076"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row3",
+    "raw_expression": "tan(-3.170726351450+pi)",
+    "expression": "tan(-3.170726351450+pi)",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 3,
+      "solution_columns": {
+        "test_error": "30.443575637663375",
+        "mean_log2_error": "4.889815772444411",
+        "total_log2_error": "1466.9447317333234",
+        "complexity_bits": "41.40623422314301",
+        "error": "29.647031907339866"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row4",
+    "raw_expression": "tan(-0.009273515964*pi)",
+    "expression": "tan(-0.009273515964*pi)",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 4,
+      "solution_columns": {
+        "test_error": "30.419973934863",
+        "mean_log2_error": "4.889812658574918",
+        "total_log2_error": "1466.9437975724754",
+        "complexity_bits": "47.509212972382315",
+        "error": "29.646967918148835"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row5",
+    "raw_expression": "asin(-0.010585600296*pi)",
+    "expression": "asin(-0.010585600296*pi)",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 5,
+      "solution_columns": {
+        "test_error": "30.503918604064513",
+        "mean_log2_error": "4.855283360489351",
+        "total_log2_error": "1456.5850081468054",
+        "complexity_bits": "47.70012772588766",
+        "error": "28.94582478829074"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row6",
+    "raw_expression": "asin(-0.999898215961+(sin((pi*(x0+1)))+1))",
+    "expression": "asin(-0.999898215961+(sin((pi*(theta+1)))+1))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 6,
+      "solution_columns": {
+        "test_error": "29.241287291126103",
+        "mean_log2_error": "4.7911714689271845",
+        "total_log2_error": "1437.3514406781553",
+        "complexity_bits": "47.854432769979894",
+        "error": "27.68766467080989"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row7",
+    "raw_expression": "-3.645915636380*x0",
+    "expression": "-3.645915636380*theta",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 7,
+      "solution_columns": {
+        "test_error": "27.439085933302234",
+        "mean_log2_error": "4.774064154352098",
+        "total_log2_error": "1432.2192463056294",
+        "complexity_bits": "53.12816200952137",
+        "error": "27.36128637834456"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row8",
+    "raw_expression": "(-0.017471876860+(sin(x0)*(((cos(pi)-1)-1)-1)))+(sqrt(0.022443581786+(sin(pi)/x1)))",
+    "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(sqrt(0.022443581786+(sin(pi)/v)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 8,
+      "solution_columns": {
+        "test_error": "27.19747201943628",
+        "mean_log2_error": "4.766035943270224",
+        "total_log2_error": "1429.8107829810672",
+        "complexity_bits": "53.91124190685304",
+        "error": "27.209451009230527"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row9",
+    "raw_expression": "(-0.017471876860+(sin(x0)*(((cos(pi)-1)-1)-1)))+(cos(-1.570796414218+pi))",
+    "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(cos(-1.570796414218+pi))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 9,
+      "solution_columns": {
+        "test_error": "26.97291818769218",
+        "mean_log2_error": "4.755574876352615",
+        "total_log2_error": "1426.6724629057844",
+        "complexity_bits": "54.59973308265705",
+        "error": "27.012867255060254"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row10",
+    "raw_expression": "3.936260663122*(-sin(x0))",
+    "expression": "3.936260663122*(-sin(theta))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 10,
+      "solution_columns": {
+        "test_error": "26.84009117550655",
+        "mean_log2_error": "4.7489298428717195",
+        "total_log2_error": "1424.6789528615159",
+        "complexity_bits": "56.48381908897363",
+        "error": "26.88873246170146"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row11",
+    "raw_expression": "-0.014510188275+(x0*(log(cos(cos(x1)))-pi))",
+    "expression": "-0.014510188275+(theta*(log(cos(cos(v)))-pi))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 11,
+      "solution_columns": {
+        "test_error": "27.088562362627854",
+        "mean_log2_error": "4.745520627359963",
+        "total_log2_error": "1423.6561882079889",
+        "complexity_bits": "58.90997838199722",
+        "error": "26.8252670341946"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row12",
+    "raw_expression": "(-0.017471876860+(sin(x0)*(((cos(pi)-1)-1)-1)))+(0.029025957222+(x1/(-pi)))",
+    "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(0.029025957222+(v/(-pi)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 12,
+      "solution_columns": {
+        "test_error": "26.21762784635821",
+        "mean_log2_error": "4.714886137296451",
+        "total_log2_error": "1414.4658411889352",
+        "complexity_bits": "61.90324267205315",
+        "error": "26.261658735179875"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row13",
+    "raw_expression": "(-0.017471876860+(sin(x0)*(((cos(pi)-1)-1)-1)))+(0.014458900122+(x1/(((-pi)-1)-1)))",
+    "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(0.014458900122+(v/(((-pi)-1)-1)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 13,
+      "solution_columns": {
+        "test_error": "21.71091498758143",
+        "mean_log2_error": "4.443369762401353",
+        "total_log2_error": "1333.010928720406",
+        "complexity_bits": "65.69077362827112",
+        "error": "21.756427323215085"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_row14",
+    "raw_expression": "(-0.017471876860+(sin(x0)*(((cos(pi)-1)-1)-1)))+(-1.352945818999+sqrt((exp(sqrt((pi-x1)))/pi)))",
+    "expression": "(-0.017471876860+(sin(theta)*(((cos(pi)-1)-1)-1)))+(-1.352945818999+sqrt((exp(sqrt((pi-v)))/pi)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 2115750845,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 14,
+      "solution_columns": {
+        "test_error": "21.584520123285856",
+        "mean_log2_error": "4.435734848931385",
+        "total_log2_error": "1330.7204546794155",
+        "complexity_bits": "84.28353710912344",
+        "error": "21.641593850535923"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  }
+]

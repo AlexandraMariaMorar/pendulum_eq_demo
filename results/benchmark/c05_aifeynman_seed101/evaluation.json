@@ -1,0 +1,38 @@
+{
+  "expression": "(0.000549063739+(sin(theta)*(((cos(pi)-1)-1)-1)))+(0.012907375662+(v*cos(sqrt(pi))))",
+  "structure": "different",
+  "a": null,
+  "b": null,
+  "a_error": null,
+  "b_error": null,
+  "recovered": false,
+  "acceleration_error": 0.006409874686365981,
+  "trajectories": [
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.007737786733807547,
+      "velocity_rmse": 0.00710114972565344
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.009864285280456178,
+      "velocity_rmse": 0.0038275847191465793
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.010261607182387575,
+      "velocity_rmse": 0.004582450545886518
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 0.008666071319229775,
+      "velocity_rmse": 0.009042998458483085
+    }
+  ],
+  "mean_angle_error": 0.009132437628970268,
+  "success": true
+}

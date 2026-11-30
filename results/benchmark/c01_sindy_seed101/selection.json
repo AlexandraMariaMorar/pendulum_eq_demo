@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t3",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "0.041249685971530295*(1) + -0.28012916339545557*(theta) + -0.19984776973602913*(v) + -0.014899867218015797*(theta**2) + -0.00029649391488308953*(theta*v) + -0.00017487723287556276*(v**2) + 0.032291570570521205*(theta**3) + -0.0001978256959643429*(theta**2*v) + -0.0002771444040631892*(theta*v**2) + -7.756531381086775e-05*(v**3) + -3.6843344350142715*(sin(theta)) + -0.04493395662462209*(cos(theta)) + -0.01857239963835612*(sin(2*theta)) + 0.004223530661455228*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.004909387783846628,
+      "complexity": 41,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "0.03716968166173398*(1) + -0.2604414069196785*(theta) + -0.20015274255338977*(v) + -0.013437976051764564*(theta**2) + 0.030084970661728067*(theta**3) + -3.7070201401822858*(sin(theta)) + -0.04071322068375327*(cos(theta)) + -0.01720975599233574*(sin(2*theta)) + 0.003836934714762155*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.004921857421737928,
+      "complexity": 24,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.26435310496255926*(theta) + -0.2001563707077392*(v) + 0.030646080344075066*(theta**3) + -3.7029870079091602*(sin(theta)) + -0.01726243212556592*(sin(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0049187949731092535,
+      "complexity": 13,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.20017019960811036*(v) + -4.000049441684206*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.004945518695904835,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.20017019960811036*(v) + -4.000049441684206*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.004945518695904835,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.20017019960811036*(v) + -4.000049441684206*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.004945518695904835,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}

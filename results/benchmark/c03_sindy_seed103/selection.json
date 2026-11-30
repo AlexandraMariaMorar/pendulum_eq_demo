@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t5",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "0.6898060903566657*(1) + 2.415054338482745*(theta) + -0.19853719025142288*(v) + -0.24928890505962267*(theta**2) + -0.002388381479711282*(theta*v) + 0.0004752956455384744*(v**2) + -0.30941856493107855*(theta**3) + 0.00012363214693461355*(theta**2*v) + -0.005080882935561252*(theta*v**2) + -0.0008588834220382756*(v**3) + -6.571659590506775*(sin(theta)) + -0.767698356723629*(cos(theta)) + 0.07531693604220437*(sin(2*theta)) + 0.0820917766493538*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.048489165768714704,
+      "complexity": 41,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "0.7510244760356836*(1) + 2.4702203592304737*(theta) + -0.1985069536733834*(v) + -0.2699201364889055*(theta**2) + -0.316034240564069*(theta**3) + -0.005094860871431032*(theta*v**2) + -0.0008530604636290744*(v**3) + -6.632481424728399*(sin(theta)) + -0.8352462362935081*(cos(theta)) + 0.07809587412761468*(sin(2*theta)) + 0.08923752766555065*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.048484761534220086,
+      "complexity": 31,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "0.7346494265771725*(1) + 1.7034410002133702*(theta) + -0.20071397816400985*(v) + -0.26437961682310834*(theta**2) + -0.221737831269642*(theta**3) + -5.805083799747616*(sin(theta)) + -0.8168797003375163*(cos(theta)) + 0.04500009580087502*(sin(2*theta)) + 0.08722721438856314*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.048328122415862776,
+      "complexity": 24,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "0.7346494265771725*(1) + 1.7034410002133702*(theta) + -0.20071397816400985*(v) + -0.26437961682310834*(theta**2) + -0.221737831269642*(theta**3) + -5.805083799747616*(sin(theta)) + -0.8168797003375163*(cos(theta)) + 0.04500009580087502*(sin(2*theta)) + 0.08722721438856314*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.048328122415862776,
+      "complexity": 24,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "0.7721022569879799*(theta) + -0.2007224478612178*(v) + -0.1077085151243274*(theta**3) + -4.78482625200693*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.0484969053579107,
+      "complexity": 9,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.200825479842212*(v) + -4.000126282081057*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 0.04829544747072925,
+      "complexity": 5,
+      "selected": true
+    }
+  ]
+}
