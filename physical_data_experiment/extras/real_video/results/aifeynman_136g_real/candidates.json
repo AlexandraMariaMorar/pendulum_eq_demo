@@ -1,0 +1,31 @@
+[
+  {
+    "candidate_id": "aifeynman_row0",
+    "raw_expression": "1/(666.000000000000+(sin(pi))**(-1))",
+    "expression": "1/(666.000000000000+(sin(pi))**(-1))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 0,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "solution_row": 0,
+      "solution_columns": {
+        "test_error": "33.382956045715495",
+        "mean_log2_error": "4.738995157639677",
+        "total_log2_error": "1293.745678035632",
+        "complexity_bits": "0.0",
+        "error": "26.70420736499437"
+      },
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  }
+]

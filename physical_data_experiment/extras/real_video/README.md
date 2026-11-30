@@ -10,19 +10,20 @@ all differ, so a gap between the two would not say which one caused it.
 | Path | What it is |
 |---|---|
 | `physical_data/` | Six cleaned Tracker recordings, one CSV per release (90 g ×4, 136 g ×2). See its `README.txt`. |
-| `fit_physical.py` | Fits SINDy, the known form and known form + drag; tests on releases never used in fitting. |
+| `fit_physical.py` | Fits SINDy, the known form, known form + drag and (with `--aifeynman`) AI Feynman; tests on releases never used in fitting. |
 | `test_fit_physical.py` | Checks: core code and settings are used; a noise-free simulated recording is recovered. |
 | `wobble_check.py` | Does the bob leave its swing plane? Uses the apparent string length. |
-| `results/` | One JSON record and one figure per run of `fit_physical.py`. |
+| `results/` | One JSON record and one figure per run of `fit_physical.py`; AI Feynman's saved fits in `aifeynman_<bob>_<source>/`. |
 
 ## Run (from the repository root)
 
 ```
-python -m pytest -q extras/real_video/test_fit_physical.py
-python extras/real_video/fit_physical.py                          # real recordings
-python extras/real_video/fit_physical.py --synthetic              # control: simulated, measured noise
-python extras/real_video/fit_physical.py --synthetic --noise 0    # control: simulated, no noise
-python extras/real_video/fit_physical.py --sindy-variant ridge    # sensitivity check only
+python -m pytest -q physical_data_experiment/extras/real_video/test_fit_physical.py
+python physical_data_experiment/extras/real_video/fit_physical.py                        # real recordings
+python physical_data_experiment/extras/real_video/fit_physical.py --synthetic            # control: simulated, measured noise
+python physical_data_experiment/extras/real_video/fit_physical.py --synthetic --noise 0  # control: simulated, no noise
+python physical_data_experiment/extras/real_video/fit_physical.py --sindy-variant ridge  # sensitivity check only
+python physical_data_experiment/extras/real_video/fit_physical.py --aifeynman            # also AI Feynman (~20 min per bob the first time)
 ```
 
 ## Design
@@ -84,14 +85,39 @@ in the video.
 not a fair headline. They do not change the conclusion: SINDy test errors 0.91 /
 blew up (90 g) and 1.94 (136 g).
 
+### 4. AI Feynman (added 30 Nov 2026, Person A)
+
+`--aifeynman` adds AI Feynman with the benchmark's settings from `configs/experiment.yaml`
+(no real-data tuning), fitted on the same training rows as SINDy. Its candidates go
+through the core parser (refused ones are dropped) and the same validation choice and
+test score as the other methods. Seed 0, one fit per bob; later runs reuse the saved fit.
+
+| Data | 90 g (exp3 / exp4) | 136 g (exp2) |
+|---|---|---|
+| real recordings | 20.1 / 29.6 | 26.7 |
+| synthetic, measured noise | 20.3 / 24.3 | 26.0 |
+
+- In all four fits AI Feynman's final output was one degenerate expression,
+  `1/(666 + 1/sin(pi))` or a variant, which equals 0. A pendulum with zero acceleration
+  drifts at constant speed, hence the large errors.
+- Its intermediate search did find the gravity term every time: −30.16 sin θ and
+  −25.16 sin θ on the real recordings (known form: 29.83 and 24.31), −29.74 sin θ and
+  −24.25 sin θ on the synthetic ones (true: 29.83 and 24.31), with no friction term.
+  Its final Pareto step dropped these for the degenerate expression, whose score came
+  from a transformed sub-problem. As in the benchmark, the adapter uses AI Feynman's
+  final output, so the intermediate fits are an observation, not the result.
+- The synthetic control fails the same way, so, as for SINDy, the failure does not need
+  anything specific to the real pendulum: noisy derivatives from one short release are enough.
+- Re-running with this code changed the SINDy and known-form numbers above only by
+  floating-point rounding (8th significant digit or later; different machine).
+
 ## What this experiment does and does not show
 
 - It shows that with differentiated video angles from one short release per bob, SINDy
   with the benchmark's 14-term dictionary and settings does not give a usable
   equation, while the two-term known form does.
-- It does not compare SINDy with AI Feynman: **AI Feynman was not run on these
-  recordings.** If it is, it should use its config settings without real-data tuning,
-  the same releases for training, validation and testing, and the same score.
+- With the same split, selection and score, AI Feynman (section 4) does not give a
+  usable equation either, on real or on synthetic recordings with the measured noise.
 - It does not show that SINDy "fails on real data" in general: longer recordings, wider
   swings, several training releases or a smaller dictionary may change the result.
 

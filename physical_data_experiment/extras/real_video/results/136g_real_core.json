@@ -26,64 +26,71 @@
       "method": "SINDy",
       "setting": "threshold 0.0",
       "expr": "7970.12*theta**3 + 0.909081*theta**2*v + 4081.19*theta**2 - 0.794501*theta*v**2 + 0.0503567*theta*v - 60579.4*theta + 0.0163387*v**3 - 0.329177*v**2 - 0.439627*v + 64787.0*sin(theta) - 2109.35*sin(2*theta) + 11247.8*cos(theta) - 770.145*cos(2*theta) - 10471.3",
-      "val_err": 0.11508581383611975,
+      "val_err": 0.11508581384139244,
       "ops": 41
     },
     {
       "method": "SINDy",
       "setting": "threshold 0.001",
       "expr": "7970.12*theta**3 + 0.909081*theta**2*v + 4081.19*theta**2 - 0.794501*theta*v**2 + 0.0503567*theta*v - 60579.4*theta + 0.0163387*v**3 - 0.329177*v**2 - 0.439627*v + 64787.0*sin(theta) - 2109.35*sin(2*theta) + 11247.8*cos(theta) - 770.145*cos(2*theta) - 10471.3",
-      "val_err": 0.11508581383611975,
+      "val_err": 0.11508581384139244,
       "ops": 41
     },
     {
       "method": "SINDy",
       "setting": "threshold 0.003",
       "expr": "7970.12*theta**3 + 0.909081*theta**2*v + 4081.19*theta**2 - 0.794501*theta*v**2 + 0.0503567*theta*v - 60579.4*theta + 0.0163387*v**3 - 0.329177*v**2 - 0.439627*v + 64787.0*sin(theta) - 2109.35*sin(2*theta) + 11247.8*cos(theta) - 770.145*cos(2*theta) - 10471.3",
-      "val_err": 0.11508581383611975,
+      "val_err": 0.11508581384139244,
       "ops": 41
     },
     {
       "method": "SINDy",
       "setting": "threshold 0.01",
       "expr": "8037.4*theta**3 + 0.891747*theta**2*v + 4089.52*theta**2 - 0.813501*theta*v**2 - 61097.2*theta + 0.0159121*v**3 - 0.34199*v**2 - 0.431446*v + 65342.5*sin(theta) - 2128.03*sin(2*theta) + 11271.6*cos(theta) - 771.775*cos(2*theta) - 10493.2",
-      "val_err": 0.1138920524538676,
+      "val_err": 0.11389205245551359,
       "ops": 38
     },
     {
       "method": "SINDy",
       "setting": "threshold 0.03",
       "expr": "8037.4*theta**3 + 0.891747*theta**2*v + 4089.52*theta**2 - 0.813501*theta*v**2 - 61097.2*theta + 0.0159121*v**3 - 0.34199*v**2 - 0.431446*v + 65342.5*sin(theta) - 2128.03*sin(2*theta) + 11271.6*cos(theta) - 771.775*cos(2*theta) - 10493.2",
-      "val_err": 0.1138920524538676,
+      "val_err": 0.11389205245551359,
       "ops": 38
     },
     {
       "method": "SINDy",
       "setting": "threshold 0.1",
       "expr": "7961.63*theta**3 + 4026.57*theta**2 - 0.79176*theta*v**2 - 60516.0*theta - 0.316056*v**2 + 64719.7*sin(theta) - 2107.45*sin(2*theta) + 11095.2*cos(theta) - 759.323*cos(2*theta) - 10329.7",
-      "val_err": 0.10926136267167771,
+      "val_err": 0.10926136267556634,
       "ops": 29
     },
     {
       "method": "known form",
       "setting": "least squares",
       "expr": "-0.023936*v - 24.3113*sin(theta)",
-      "val_err": 0.09560768064831679,
+      "val_err": 0.0956076806483182,
       "ops": 5
     },
     {
       "method": "known form + drag",
       "setting": "least squares",
       "expr": "-0.109815*v*Abs(v) + 0.374833*v - 24.32*sin(theta)",
-      "val_err": 0.09319171353624779,
+      "val_err": 0.09319171339343577,
       "ops": 8
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_row0",
+      "expr": "0",
+      "val_err": 13.341192581080056,
+      "ops": 0
     }
   ],
   "chosen": {
     "SINDy": {
       "expr": "7961.63*theta**3 + 4026.57*theta**2 - 0.79176*theta*v**2 - 60516.0*theta - 0.316056*v**2 + 64719.7*sin(theta) - 2107.45*sin(2*theta) + 11095.2*cos(theta) - 759.323*cos(2*theta) - 10329.7",
       "setting": "threshold 0.1",
-      "val_err": 0.10926136267167771,
+      "val_err": 0.10926136267556634,
       "test_err": {
         "exp2": Infinity
       }
@@ -91,21 +98,29 @@
     "known form": {
       "expr": "-0.023936*v - 24.3113*sin(theta)",
       "setting": "least squares",
-      "val_err": 0.09560768064831679,
+      "val_err": 0.0956076806483182,
       "test_err": {
-        "exp2": 0.03824904859392825
+        "exp2": 0.03824904859393049
       }
     },
     "known form + drag": {
       "expr": "-0.109815*v*Abs(v) + 0.374833*v - 24.32*sin(theta)",
       "setting": "least squares",
-      "val_err": 0.09319171353624779,
+      "val_err": 0.09319171339343577,
       "test_err": {
-        "exp2": 0.40951437941960245
+        "exp2": 0.4095143801356097
+      }
+    },
+    "AI Feynman": {
+      "expr": "0",
+      "setting": "aifeynman_row0",
+      "val_err": 13.341192581080056,
+      "test_err": {
+        "exp2": 26.733581720000103
       }
     }
   },
   "smoothing_floor": {
-    "exp2": 0.0014740709552594476
+    "exp2": 0.0014740709552594554
   }
 }

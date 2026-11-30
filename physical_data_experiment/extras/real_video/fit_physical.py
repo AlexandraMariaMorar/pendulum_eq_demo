@@ -47,6 +47,9 @@ from scipy.signal import savgol_filter   # noqa: E402
 
 from pendulum_lab import data as core_data, features          # noqa: E402
 from pendulum_lab.adapters.sindy_adapter import scale_fit      # noqa: E402
+from pendulum_lab.adapters import aifeynman_adapter              # noqa: E402
+from pendulum_lab.contracts import ContractError                 # noqa: E402
+from pendulum_lab.expressions import parse                       # noqa: E402
 
 HERE = Path(__file__).parent
 DATA = HERE / "physical_data"
@@ -61,6 +64,10 @@ VARIANTS = {   # alpha is pysindy's ridge penalty on the RMS-scaled problem
     "core":  {"alpha": CORE["alpha"], "thresholds": CORE["thresholds"]},
     "ridge": {"alpha": None, "thresholds": CORE["thresholds"] + [0.3]},   # alpha = 0.05 * rows
 }
+#the ai feynman settings
+AIF = core_data.load_config("configs/experiment.yaml")["aifeynman"]
+AIF_BUDGET = core_data.load_config("configs/experiment.yaml")["budgets_seconds"]["fit"]
+
 # Synthetic control: true equation per bob = the known-form fit on the real
 # training release (rounded), noise = measured raw-minus-smoothed angle spread.
 TRUTH = {"090g": (29.83, 0.0208, 0.0022), "136g": (24.31, 0.0239, 0.0009)}
@@ -130,6 +137,25 @@ def candidates(th, v, a, variant):
         out.append({"method": name, "setting": "least squares", "expr": to_expr(c, syms)})
     return out
 
+def aifeynman_candidates(t, th, v, a, tag):
+    """AI Feynman on the same training rows as SINDy, with the benchmark's settings.
+    Fits once (about 30 min); later runs reuse the saved candidates."""
+    work = OUT / f"aifeynman_{tag}"
+    if not (work / "candidates.json").exists():
+        work.mkdir(parents=True, exist_ok=True)
+        n = len(a)
+        np.savez(work / "train.npz", X=np.column_stack([th, v]), y=a, time=t,
+                 trajectory_id=np.zeros(n, dtype=np.int64), sample_index=np.arange(n))
+        aifeynman_adapter.fit(work / "train.npz", work, 0, AIF["settings"], AIF["python"], AIF_BUDGET)
+    out = []
+    for c in json.loads((work / "candidates.json").read_text()):
+        try:
+            expr = parse(c["expression"])
+        except ContractError:
+            continue                    # refused by the parser, same rule as the benchmark
+        out.append({"method": "AI Feynman", "setting": c["candidate_id"], "expr": expr})
+    return out
+
 
 # ---------- prediction ----------
 def simulate(expr, th0, v0, t):
@@ -152,7 +178,7 @@ def angle_error(pred, meas):
     return float(np.sqrt(np.mean((pred - meas) ** 2)) / np.sqrt(np.mean(meas**2)))
 
 
-def run(mass, source="real", variant="core", noise=None):
+def run(mass, source="real", variant="core", noise=None, aifeynman=False):
     OUT.mkdir(exist_ok=True)
     setup = SETUPS[mass]
     rng = np.random.default_rng(0)
@@ -163,6 +189,10 @@ def run(mass, source="real", variant="core", noise=None):
     cut = int((1 - VAL_FRACTION) * len(t))
     tr, va = idx[idx < cut], idx[idx >= cut]
     cands = candidates(th[tr], v[tr], a[tr], variant)
+    if aifeynman:
+        tag = f"{mass}_{source}" if noise is None else f"{mass}_{source}_noise{noise:g}"
+        cands += aifeynman_candidates(t[tr], th[tr], v[tr], a[tr], tag)
+
 
     # Validation: simulate from the first validation state, compare with measured angle
     for c in cands:
@@ -170,7 +200,7 @@ def run(mass, source="real", variant="core", noise=None):
         c["val_err"] = angle_error(pred, theta[va])
         c["ops"] = int(sp.count_ops(c["expr"]))
     chosen = {}
-    for m in ("SINDy", "known form", "known form + drag"):     # each method on its own
+    for m in ("SINDy", "known form", "known form + drag", "AI Feynman"):     # each method on its own
         ok = [c for c in cands if c["method"] == m and np.isfinite(c["val_err"])]
         if not ok:
             continue
@@ -203,7 +233,7 @@ def run(mass, source="real", variant="core", noise=None):
     for c in cands:
         print(f"  {c['method']:18s} {c['setting']:16s} val err {c['val_err']:.3f}  {c['expr']}")
     fig, axes = plt.subplots(len(tests), 1, figsize=(9, 2.6 * len(tests)), squeeze=False)
-    colors = {"SINDy": "#2a78d6", "known form": "#1baf7a", "known form + drag": "#6250d6"}
+    colors = {"SINDy": "#2a78d6", "known form": "#1baf7a", "known form + drag": "#6250d6", "AI Feynman": "#d6772a"}
     for m, c in chosen.items():
         errs = {}
         for (exp, (tt, thm, th0, v0, floor)), ax in zip(tests.items(), axes[:, 0]):
@@ -237,9 +267,11 @@ def main():
     ap.add_argument("--noise", type=float, default=None,
                     help="synthetic angle noise in rad (default: the level measured in the video)")
     ap.add_argument("--sindy-variant", choices=list(VARIANTS), default="core")
+    ap.add_argument("--aifeynman", action="store_true", help="also fit AI Feynman (about 30 min per mass the first time)")
+
     a = ap.parse_args()
     for m in a.mass:
-        run(m, "synthetic" if a.synthetic else "real", a.sindy_variant, a.noise)
+        run(m, "synthetic" if a.synthetic else "real", a.sindy_variant, a.noise, a.aifeynman)
     print(f"\nwrote results to {OUT}/")
 
 
