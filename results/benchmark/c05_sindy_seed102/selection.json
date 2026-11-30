@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "1.5245100061822546e-14*(1) + -3.763044339880914e-13*(theta) + -0.2000000000000006*(v) + -6.646132649933049e-15*(theta**2) + -1.4922652896142058e-16*(theta*v) + -5.504478748240278e-16*(v**2) + 4.5801620771655145e-14*(theta**3) + -7.184368090233821e-16*(theta**2*v) + 2.6497889255601886e-16*(theta*v**2) + -3.9999999999995866*(sin(theta)) + -1.501701322357334e-14*(cos(theta)) + -2.0232420812695914e-14*(sin(2*theta)) + 4.73594361060307e-16*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 8.035166178998783e-16,
+      "complexity": 38,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.20000000000000046*(v) + -4.0*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5391554418410597e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.20000000000000046*(v) + -4.0*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5391554418410597e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.20000000000000046*(v) + -4.0*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5391554418410597e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.20000000000000046*(v) + -4.0*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5391554418410597e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.20000000000000046*(v) + -4.0*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5391554418410597e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}

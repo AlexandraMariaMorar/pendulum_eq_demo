@@ -1,0 +1,38 @@
+{
+  "expression": "-0.19999999999999993*(v) + -3.9999999999999973*(sin(theta))",
+  "structure": "established",
+  "a": 3.9999999999999973,
+  "b": 0.19999999999999993,
+  "a_error": 6.661338147750939e-16,
+  "b_error": 4.163336342344337e-16,
+  "recovered": true,
+  "acceleration_error": 6.907304426246289e-16,
+  "trajectories": [
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 2.8185086920846615e-15,
+      "velocity_rmse": 4.246205935568179e-15
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 2.7775954886664555e-15,
+      "velocity_rmse": 2.3509207769867582e-15
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 2.7775954886664555e-15,
+      "velocity_rmse": 2.3509207769867582e-15
+    },
+    {
+      "ok": true,
+      "message": "",
+      "angle_error": 2.8185086920846615e-15,
+      "velocity_rmse": 4.246205935568179e-15
+    }
+  ],
+  "mean_angle_error": 2.7980520903755587e-15,
+  "success": true
+}

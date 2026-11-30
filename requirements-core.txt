@@ -7,3 +7,4 @@ matplotlib
 plotly
 streamlit
 pytest
+pysindy==2.1.0

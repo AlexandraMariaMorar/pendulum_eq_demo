@@ -1,0 +1,59 @@
+{
+  "selected_candidate_id": "sindy_t1",
+  "candidates": [
+    {
+      "candidate_id": "sindy_t0",
+      "expression": "-1.2216851400489568e-14*(1) + 4.207425718877091e-13*(theta) + -0.19999999999999982*(v) + 4.934833696593559e-15*(theta**2) + -3.683114854681195e-16*(theta*v) + -4.1985630742037e-16*(v**2) + -5.375068670399882e-14*(theta**3) + -3.759330520476008e-16*(theta**2*v) + 6.926039445360357e-17*(theta*v**2) + 3.164787617268725e-17*(v**3) + -4.000000000000451*(sin(theta)) + 1.3466112984553049e-14*(cos(theta)) + 1.6972350519471768e-14*(sin(2*theta)) + -1.7056375855549284e-15*(cos(2*theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 1.003798173134267e-15,
+      "complexity": 41,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t1",
+      "expression": "-0.19999999999999982*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5733570082357447e-16,
+      "complexity": 5,
+      "selected": true
+    },
+    {
+      "candidate_id": "sindy_t2",
+      "expression": "-0.19999999999999982*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5733570082357447e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t3",
+      "expression": "-0.19999999999999982*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5733570082357447e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t4",
+      "expression": "-0.19999999999999982*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5733570082357447e-16,
+      "complexity": 5,
+      "selected": false
+    },
+    {
+      "candidate_id": "sindy_t5",
+      "expression": "-0.19999999999999982*(v) + -3.999999999999999*(sin(theta))",
+      "valid": true,
+      "message": "",
+      "validation_error": 2.5733570082357447e-16,
+      "complexity": 5,
+      "selected": false
+    }
+  ]
+}
