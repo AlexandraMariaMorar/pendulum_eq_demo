@@ -36,3 +36,8 @@ def test_rollout_timeout_is_recorded(tmp_path):
     r = evaluate("-4*sin(theta) - 0.2*v", PILOT_TEST, S, cfg, tmp_path / "e.json")
     assert not r["success"]
     assert all(tr["message"] == "rollout took too long" for tr in r["trajectories"])
+
+def test_exact_constant_counts_as_one_coefficient(tmp_path):
+    # real AI Feynman output (c03 seed 102): the sin(theta) coefficient is written with exp(pi)
+    r = evaluate("-0.181180975415*(v+(sin(theta)*(exp(pi)-1)))", PILOT_TEST, S, CFG, tmp_path / "e.json")
+    assert r["structure"] == "established"
