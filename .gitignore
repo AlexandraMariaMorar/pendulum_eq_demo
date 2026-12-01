@@ -43,3 +43,9 @@ results/**/fit/input/
 results/**/fit/results/
 results/**/fit/*.dat
 results/**/fit/run_settings.json
+
+# AI Feynman scratch in the real-data fits
+**/aifeynman_*/input/
+**/aifeynman_*/results/
+**/aifeynman_*/*.dat
+**/aifeynman_*/run_settings.json
