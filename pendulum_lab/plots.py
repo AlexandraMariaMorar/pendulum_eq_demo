@@ -200,11 +200,15 @@ def swings(df, cfg):
     test start, each method's predicted swing over the true swing. One PNG per condition and seed."""
     t, X, _ = check_test("data/benchmark/test.npz")
     colors = {"sindy": "#2a78d6", "aifeynman": "#d6772a"}          # fit_physical.py's colours
+    a, b = cfg["evaluation"]["true_coefficients"]["a"], cfg["evaluation"]["true_coefficients"]["b"]
     (OUT / "swings").mkdir(exist_ok=True)
     with plt.rc_context({"font.size": 10, "figure.facecolor": "white", "axes.facecolor": "white"}):
         for (condition, seed), runs in df.groupby(["condition", "seed"]):
             fig, axes = plt.subplots(len(X), 1, figsize=(9, 2.6 * len(X)), squeeze=False)
             for k, ax in enumerate(axes[:, 0]):
+                # the test swing is the true formula integrated from this start; wide so it shows under the predictions
+                ax.plot(t, np.degrees(X[k, :, 0]), color="#1baf7a", lw=4, alpha=0.5,
+                        label=f"true formula: θ″ = −{a:g} sin θ − {b:g} θ′")
                 for m in ["sindy", "aifeynman"]:
                     run = runs[runs.method == m].iloc[0]
                     states, _ = rollout(parse(run.expression), X[k, 0], t, cfg)
@@ -212,7 +216,6 @@ def swings(df, cfg):
                         ax.plot(t, np.degrees(states[:, 0]), color=colors[m], lw=1.2, label=NAMES[m])
                     else:
                         ax.plot([], [], color=colors[m], lw=1.2, label=f"{NAMES[m]} (blew up)")
-                ax.plot(t[::5], np.degrees(X[k, ::5, 0]), ".", ms=2, color="#8a8985", label="true")  # every 5th point, like video frames
                 lim = 1.6 * np.max(np.abs(np.degrees(X[k, :, 0])))
                 ax.set_ylim(-lim, lim)
                 r = runs.iloc[0]
