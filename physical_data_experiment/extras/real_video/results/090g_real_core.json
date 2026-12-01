@@ -85,6 +85,76 @@
       "expr": "0",
       "val_err": 12.112419947726497,
       "ops": 0
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row0",
+      "expr": "0.678254483403*pi",
+      "val_err": 3.7656004172607465,
+      "ops": 1
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row1",
+      "expr": "2.008535314652 - theta",
+      "val_err": 5.425868138911691,
+      "ops": 1
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row2",
+      "expr": "0.9853331392 + 1/(theta + 1)",
+      "val_err": 13.474018963893876,
+      "ops": 3
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row3",
+      "expr": "-pi*theta + 1.81241630488",
+      "val_err": 3.189915145304082,
+      "ops": 2
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row4",
+      "expr": "-28.711332723453*theta",
+      "val_err": 0.11667062425071766,
+      "ops": 2
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row5",
+      "expr": "-30.155685006481*sin(theta)",
+      "val_err": 0.10128600479043193,
+      "ops": 3
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row6",
+      "expr": "-31.866713805151*sin(sin(theta))",
+      "val_err": 0.1295110136199038,
+      "ops": 4
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row7",
+      "expr": "theta*(-exp(pi) - pi - 1) - 1.297350110182",
+      "val_err": 0.2661135584245525,
+      "ops": 6
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row8",
+      "expr": "theta/(-1 + sin(log(2*pi))) - 1.271732357498",
+      "val_err": 0.09882282779356115,
+      "ops": 6
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row9",
+      "expr": "-30.966943848181*sin(sin(theta) + exp(-pi))",
+      "val_err": 0.10436226149249665,
+      "ops": 7
     }
   ],
   "chosen": {
@@ -116,12 +186,12 @@
       }
     },
     "AI Feynman": {
-      "expr": "0",
-      "setting": "aifeynman_row0",
-      "val_err": 12.112419947726497,
+      "expr": "-30.155685006481*sin(theta)",
+      "setting": "aifeynman_branch0_row5",
+      "val_err": 0.10128600479043193,
       "test_err": {
-        "exp3": 20.064859747784208,
-        "exp4": 29.605723464084768
+        "exp3": 0.17441352443874028,
+        "exp4": 0.6551454574777397
       }
     }
   },

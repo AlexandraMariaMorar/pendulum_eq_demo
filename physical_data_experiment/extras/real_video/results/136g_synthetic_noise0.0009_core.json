@@ -84,6 +84,48 @@
       "expr": "0",
       "val_err": 13.034414473159543,
       "ops": 0
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row0",
+      "expr": "-0.363492528359*pi",
+      "val_err": 18.531859499266666,
+      "ops": 2
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row1",
+      "expr": "-theta*exp(pi) + theta - 0.005799533956",
+      "val_err": 0.05812194376470193,
+      "ops": 4
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row2",
+      "expr": "-22.382688532279*theta",
+      "val_err": 0.0293864640433749,
+      "ops": 2
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row3",
+      "expr": "-theta - exp(pi)*sin(theta) - 0.007994556588",
+      "val_err": 0.041439911740685405,
+      "ops": 6
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row4",
+      "expr": "-24.253129186948*sin(theta)",
+      "val_err": 0.03745936620955298,
+      "ops": 3
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row5",
+      "expr": "-23.760328172197*theta*cos(theta*exp(-cos(theta)))",
+      "val_err": 0.025971278581938373,
+      "ops": 7
     }
   ],
   "chosen": {
@@ -112,11 +154,11 @@
       }
     },
     "AI Feynman": {
-      "expr": "0",
-      "setting": "aifeynman_row0",
-      "val_err": 13.034414473159543,
+      "expr": "-22.382688532279*theta",
+      "setting": "aifeynman_branch0_row2",
+      "val_err": 0.0293864640433749,
       "test_err": {
-        "exp2": 26.016565483781463
+        "exp2": 0.9424229914448844
       }
     }
   },

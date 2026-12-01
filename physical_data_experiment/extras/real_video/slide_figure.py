@@ -48,6 +48,9 @@ def describe(e):
     if e == 0:
         return "θ″ = 0"
     terms = sp.Add.make_args(e)
+    if len(terms) <= 2:                                       # short enough to print (rounded, label only)
+        text = str(sp.N(e, 4)).replace("theta", "θ").replace("v", "θ′").replace("*", "·").replace("-", "−")
+        return f"θ″ = {text}"
     biggest = max(abs(float(t.as_coeff_Mul()[0])) for t in terms)
     return f"{len(terms)} terms, largest coefficient {biggest:,.0f}"
 

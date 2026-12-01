@@ -87,39 +87,42 @@ in the video.
 not a fair headline. They do not change the conclusion: SINDy test errors 0.91 /
 blew up (90 g) and 1.94 (136 g).
 
-### 4. AI Feynman (added 30 Nov 2026, Person A)
+### 4. AI Feynman (added 30 Nov 2026, Person A; adapter fix 1 Dec 2026)
 
 `--aifeynman` adds AI Feynman with the benchmark's settings from `configs/experiment.yaml`
 (no real-data tuning), fitted on the same training rows as SINDy. Its candidates go
 through the core parser (refused ones are dropped) and the same validation choice and
 test score as the other methods. Seed 0, one fit per bob; later runs reuse the saved fit.
 
-| Data | 90 g (exp3 / exp4) | 136 g (exp2) |
-|---|---|---|
-| real recordings | 20.1 / 29.6 | 26.7 |
-| synthetic, measured noise | 20.3 / 24.3 | 26.0 |
+| Data | AI Feynman's chosen equation | 90 g (exp3 / exp4) | 136 g (exp2) |
+|---|---|---|---|
+| real recordings | 90 g: −30.16 sin θ · 136 g: −27.56 sin(sin(sin θ)) | 0.17 / 0.66 | 1.18 |
+| synthetic, measured noise | 90 g: −28.19 θ · 136 g: −22.38 θ | 0.48 / 1.12 | 0.94 |
 
-- In all four fits AI Feynman's final output was one degenerate expression,
-  `1/(666 + 1/sin(pi))` or a variant, which equals 0. A pendulum with zero acceleration
-  drifts at constant speed, hence the large errors.
-- Its intermediate search did find the gravity term every time: −30.16 sin θ and
-  −25.16 sin θ on the real recordings (known form: 29.83 and 24.31), −29.74 sin θ and
-  −24.25 sin θ on the synthetic ones (true: 29.83 and 24.31), with no friction term.
-  Its final Pareto step dropped these for the degenerate expression, whose score came
-  from a transformed sub-problem. As in the benchmark, the adapter uses AI Feynman's
-  final output, so the intermediate fits are an observation, not the result.
-- The synthetic control fails the same way, so, as for SINDy, the failure does not need
-  anything specific to the real pendulum: noisy derivatives from one short release are enough.
-- Re-running with this code changed the SINDy and known-form numbers above only by
-  floating-point rounding (8th significant digit or later; different machine).
+- **First run (30 Nov):** AI Feynman's final output in all four fits was one degenerate
+  formula, `1/(666 + 1/sin(pi))` or a variant, which equals 0 (test errors 20–30). Its
+  final merge of its branch fronts kept that formula, whose error came from a transformed
+  sub-problem, and dropped every real fit.
+- **Adapter fix (1 Dec, `docs/changes.md`):** the adapter now also reads AI Feynman's front
+  on the untransformed data, the first front printed in its log, for every run. On the
+  simulated benchmark this changed no selection; here it gives the table above. Nothing
+  was refitted and the selection rule is unchanged.
+- On the real recordings AI Feynman now matches the known form on 90 g (0.17 / 0.66 against
+  0.20 / 0.65) and beats SINDy on both bobs, but none of its equations has a friction term,
+  and on 136 g it is far from the known form (1.18 against 0.04).
+- On the synthetic recordings the validation rule picks a linear θ term (the small-angle
+  form), within its tolerance of the sin θ fit; test errors 0.48–1.12.
+- Re-running changed the SINDy and known-form numbers above only by floating-point rounding
+  (8th significant digit or later; different machine).
 
 ## What this experiment does and does not show
 
 - It shows that with differentiated video angles from one short release per bob, SINDy
   with the benchmark's 14-term dictionary and settings does not give a usable
   equation, while the two-term known form does.
-- With the same split, selection and score, AI Feynman (section 4) does not give a
-  usable equation either, on real or on synthetic recordings with the measured noise.
+- With the same split, selection and score, AI Feynman (section 4) does better than SINDy
+  here: it matches the known form on the 90 g bob, but finds no friction term and is far
+  off on the 136 g bob.
 - It does not show that SINDy "fails on real data" in general: longer recordings, wider
   swings, several training releases or a smaller dictionary may change the result.
 
