@@ -9,11 +9,10 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
-import sympy as sp
 from pendulum_lab import data
 from pendulum_lab.contracts import check_test
 from pendulum_lab.evaluate import rollout
-from pendulum_lab.expressions import THETA, V, complexity, parse
+from pendulum_lab.expressions import complexity, parse
 
 
 
@@ -196,55 +195,35 @@ def slide_simulated(df, true, threshold):
         plt.close(fig)
 
 
-def pretty(expression):
-    """The chosen equation rounded for a label, e.g. 'θ″ = −4 sin θ − 0.2 θ′ + 0.000225'.
-    Labels only: every computation uses the unrounded expression."""
-    names = {sp.sin(THETA): "sin θ", V: "θ′", sp.Integer(1): ""}
-    terms = [t.as_coeff_Mul() for t in sp.Add.make_args(sp.expand(sp.N(parse(expression))))]
-    terms.sort(key=lambda cr: list(names).index(cr[1]) if cr[1] in names else 9)
-    text = ""
-    for i, (c, rest) in enumerate(terms):
-        name = names.get(rest, str(rest).replace("theta", "θ").replace("v", "θ′").replace("**", "^").replace("*", "·"))
-        piece = f"{abs(float(c)):.3g} {name}".strip()
-        text += ("−" if c < 0 else "") + piece if i == 0 else f" {'−' if c < 0 else '+'} {piece}"
-    return "θ″ = " + text
-
-
-def slide_swings(df, cfg, seed=101, start=0):
-    """Slide figure (16:9): true vs predicted swing, SINDy and AI Feynman side by side, same seed,
-    from one test starting position never used in training; no noise and the highest noise."""
+def swings(df, cfg):
+    """Swing figures in the same format as the real-data ones (fit_physical.py): one panel per
+    test start, each method's predicted swing over the true swing. One PNG per condition and seed."""
     t, X, _ = check_test("data/benchmark/test.npz")
-    truth = X[start]
-    settings = [("c00", "no noise"), ("c03", "5% noise")]
-    with plt.rc_context({"font.size": 15}):
-        fig, axes = plt.subplots(2, 2, figsize=(13.33, 7.5), sharex=True, sharey=True)
-        for col, m in enumerate(["sindy", "aifeynman"]):
-            for row, (c, label) in enumerate(settings):
-                ax = axes[row, col]
-                run = df[(df.condition == c) & (df.method == m) & (df.seed == seed)].iloc[0]
-                states, _ = rollout(parse(run.expression), truth[0], t, cfg)
-                ax.plot(t, np.degrees(truth[:, 0]), color=GREY, lw=7, alpha=0.3, label="true swing")
-                if states is not None:
-                    ax.plot(t, np.degrees(states[:, 0]), color=COLORS[m], lw=2.2, label=f"{NAMES[m]} prediction")
-                ax.set_title(f"{label}:  {pretty(run.expression)}", loc="left", fontsize=13)
-                ax.text(0.99, 0.05, f"error on this swing {getattr(run, f'angle_error_{start + 1}'):.4f}",
-                        transform=ax.transAxes, ha="right", fontsize=13, color=GREY)
-            axes[0, col].text(0, 1.22, NAMES[m], transform=axes[0, col].transAxes,
-                              fontsize=24, fontweight="bold")
-        for ax in axes[:, 0]:
-            ax.set_ylabel("angle (degrees)")
-        for ax in axes[1]:
-            ax.set_xlabel("time")
-        handles = [Line2D([], [], color=GREY, lw=7, alpha=0.3, label="true swing")] + \
-                  [Line2D([], [], color=COLORS[m], lw=2.2, label=f"{NAMES[m]} prediction") for m in COLORS]
-        fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.075, 0.995), ncol=3,
-                   frameon=False, fontsize=13)
-        start_text = f"θ = {truth[0, 0]:g} rad, θ′ = {truth[0, 1]:g}".replace("-", "−")
-        fig.text(0.08, 0.015, f"Seed {seed} for both methods; swing started at {start_text}, a start never "
-                              "used in training. Equations rounded for display only.", fontsize=12, color=GREY)
-        fig.subplots_adjust(left=0.08, right=0.98, top=0.78, bottom=0.12, hspace=0.38, wspace=0.08)
-        fig.savefig(OUT / "slide_simulated_swings.png", dpi=150)
-        plt.close(fig)
+    colors = {"sindy": "#2a78d6", "aifeynman": "#d6772a"}          # fit_physical.py's colours
+    (OUT / "swings").mkdir(exist_ok=True)
+    with plt.rc_context({"font.size": 10, "figure.facecolor": "white", "axes.facecolor": "white"}):
+        for (condition, seed), runs in df.groupby(["condition", "seed"]):
+            fig, axes = plt.subplots(len(X), 1, figsize=(9, 2.6 * len(X)), squeeze=False)
+            for k, ax in enumerate(axes[:, 0]):
+                for m in ["sindy", "aifeynman"]:
+                    run = runs[runs.method == m].iloc[0]
+                    states, _ = rollout(parse(run.expression), X[k, 0], t, cfg)
+                    if states is not None:
+                        ax.plot(t, np.degrees(states[:, 0]), color=colors[m], lw=1.2, label=NAMES[m])
+                    else:
+                        ax.plot([], [], color=colors[m], lw=1.2, label=f"{NAMES[m]} (blew up)")
+                ax.plot(t[::5], np.degrees(X[k, ::5, 0]), ".", ms=2, color="#8a8985", label="true")  # every 5th point, like video frames
+                lim = 1.6 * np.max(np.abs(np.degrees(X[k, :, 0])))
+                ax.set_ylim(-lim, lim)
+                r = runs.iloc[0]
+                ax.set_title(f"simulated, {condition} (N = {r.n}, noise {r.noise * 100:g}%), seed {seed}, "
+                             f"test start {k + 1} (never seen in fitting)", loc="left", fontsize=9)
+                ax.set_ylabel("angle (deg)")
+            axes[0, 0].legend(frameon=False, fontsize=8, loc="upper left", ncol=5)
+            axes[-1, 0].set_xlabel("time")
+            fig.tight_layout()
+            fig.savefig(OUT / "swings" / f"{condition}_seed{seed}.png", dpi=130)
+            plt.close(fig)
 
 
 def main():
@@ -260,8 +239,8 @@ def main():
     acceleration_error(df)
     equation_size(df, true_size)
     slide_simulated(df, true, cfg["evaluation"]["success_angle_error"])
-    slide_swings(df, cfg)
-    print(f"wrote 7 figures to {OUT}/")
+    swings(df, cfg)
+    print(f"wrote 6 figures and {df.groupby(['condition', 'seed']).ngroups} swing figures to {OUT}/")
 
 
 

@@ -109,6 +109,51 @@ def parse_solution(solution_path, test_percentage, settings):
         })
     return candidates
 
+
+def raw_branch_candidates(stdout_path, settings):
+    """AI Feynman's Pareto front on the untransformed data: the first front printed in its log.
+    Its final merge can drop all of these for an expression scored on transformed data
+    (docs/changes.md, 2026-12-01), so they are kept as candidates too."""
+    lines = Path(stdout_path).read_text().splitlines()
+    starts = [i for i, line in enumerate(lines) if line.startswith("Complexity #")]
+    candidates = []
+    for k, line in enumerate(lines[starts[0] + 1:] if starts else []):
+        parts = line.split(None, 2)
+        if len(parts) != 3 or not (_is_number(parts[0]) and _is_number(parts[1])):
+            break
+        raw = parts[2].strip()
+        candidates.append({
+            "candidate_id": f"aifeynman_branch0_row{k}",
+            "raw_expression": raw,
+            "expression": to_theta_v(raw),
+            "method_settings": settings,
+            "diagnostics": {
+                "source": "first Pareto front in stdout.log (untransformed data)",
+                "complexity_bits": float(parts[0]),
+                "mdl_loss": float(parts[1]),
+                "variable_map": VARIABLE_MAP,
+            },
+        })
+    return candidates
+
+
+def read_candidates(output_dir, settings):
+    """All candidates of a finished fit: AI Feynman's final front plus its raw-data front."""
+    output_dir = Path(output_dir)
+    solution = output_dir / "results" / f"solution_{INPUT_NAME}"
+    candidates = parse_solution(solution, settings["test_percentage"], settings) if solution.exists() else []
+    log = output_dir / "stdout.log"
+    return candidates + (raw_branch_candidates(log, settings) if log.exists() else [])
+
+
+def rebuild_candidates(output_dir):
+    """Re-read a finished fit's saved output into candidates.json. Nothing is refitted."""
+    settings = json.loads((Path(output_dir) / "run_settings.json").read_text())
+    candidates = read_candidates(output_dir, settings)
+    write_json_atomic(Path(output_dir) / "candidates.json", candidates)
+    return candidates
+
+
 def fit(train_path, output_dir, seed, settings, python_path, budget_seconds):
     """Plan's adapter boundary: writes candidates.json and fit_status.json, even on failure."""
     output_dir = Path(output_dir)
@@ -122,9 +167,7 @@ def fit(train_path, output_dir, seed, settings, python_path, budget_seconds):
         status["input"] = prepare_input(train_path, output_dir)
         proc = run_runner(output_dir, run_settings, python_path, budget_seconds)
         status.update(proc)
-        solution = output_dir / "results" / f"solution_{INPUT_NAME}"
-        if solution.exists():
-            candidates = parse_solution(solution, run_settings["test_percentage"], run_settings)
+        candidates = read_candidates(output_dir, run_settings)
         if proc["timed_out"]:
             status["status"] = "timeout"
             status["message"] = f"stopped at the {budget_seconds} s budget; {len(candidates)} candidates found"
