@@ -241,18 +241,22 @@ def run(mass, source="real", variant="core", noise=None, aifeynman=False):
             errs[exp] = angle_error(pred, thm)
             if pred is not None:
                 ax.plot(tt, np.degrees(pred), color=colors[m], lw=1.2, label=m)
+            else:
+                ax.plot([], [], color=colors[m], lw=1.2, label=f"{m} (blew up)")
         rec["chosen"][m] = {"expr": str(c["expr"]), "setting": c["setting"],
                             "val_err": c["val_err"], "test_err": errs}
         print(f"  CHOSEN {m:18s} test errors {', '.join(f'{e}: {v_:.3f}' for e, v_ in errs.items())}"
               f"  ->  {c['expr']}")
     for (exp, (tt, thm, *_ , floor)), ax in zip(tests.items(), axes[:, 0]):
         ax.plot(tt, np.degrees(thm), ".", ms=2, color="#8a8985", label="measured")
+        lim = 1.6 * np.max(np.abs(np.degrees(thm)))
+        ax.set_ylim(-lim, lim)        # a runaway prediction leaves the plot instead of flattening the swings
         ax.set_title(f"{source}, {mass} bob, {exp} (never seen in fitting); "
                      f"SINDy {variant}; smoothing floor {floor:.3f}",
                      loc="left", fontsize=9)
         ax.set_ylabel("angle (deg)"); ax.spines[["top", "right"]].set_visible(False)
         rec.setdefault("smoothing_floor", {})[exp] = floor
-    axes[0, 0].legend(frameon=False, fontsize=8, loc="lower left", ncol=4)
+    axes[0, 0].legend(frameon=False, fontsize=8, loc="upper left", ncol=5)
     axes[-1, 0].set_xlabel("time since release start (s)")
     tag = f"{mass}_{source}_{variant}"
     fig.tight_layout(); fig.savefig(OUT / f"{tag}.png", dpi=130); plt.close(fig)

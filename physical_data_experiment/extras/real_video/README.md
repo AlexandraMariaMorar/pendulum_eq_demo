@@ -13,6 +13,7 @@ all differ, so a gap between the two would not say which one caused it.
 | `fit_physical.py` | Fits SINDy, the known form, known form + drag and (with `--aifeynman`) AI Feynman; tests on releases never used in fitting. |
 | `test_fit_physical.py` | Checks: core code and settings are used; a noise-free simulated recording is recovered. |
 | `wobble_check.py` | Does the bob leave its swing plane? Uses the apparent string length. |
+| `slide_figure.py` | Slide figure `results/slide_real.png`: SINDy and AI Feynman side by side, from the saved records only. |
 | `results/` | One JSON record and one figure per run of `fit_physical.py`; AI Feynman's saved fits in `aifeynman_<bob>_<source>/`. |
 
 ## Run (from the repository root)
@@ -24,6 +25,7 @@ python physical_data_experiment/extras/real_video/fit_physical.py --synthetic   
 python physical_data_experiment/extras/real_video/fit_physical.py --synthetic --noise 0  # control: simulated, no noise
 python physical_data_experiment/extras/real_video/fit_physical.py --sindy-variant ridge  # sensitivity check only
 python physical_data_experiment/extras/real_video/fit_physical.py --aifeynman            # also AI Feynman (~20 min per bob the first time)
+python physical_data_experiment/extras/real_video/slide_figure.py                        # slide figure, after the two --aifeynman runs
 ```
 
 ## Design
