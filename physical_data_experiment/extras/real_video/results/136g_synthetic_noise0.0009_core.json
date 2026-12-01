@@ -1,0 +1,168 @@
+{
+  "mass": "136g",
+  "source": "synthetic_noise0.0009",
+  "sindy_variant": "core",
+  "sindy_settings": {
+    "alpha": 0.0,
+    "thresholds": [
+      0.0,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1
+    ],
+    "max_iter": 20,
+    "unbias": true
+  },
+  "train": "exp1",
+  "test": [
+    "exp2"
+  ],
+  "rows_train": 273,
+  "rows_validation": 90,
+  "all_candidates": [
+    {
+      "method": "SINDy",
+      "setting": "threshold 0.0",
+      "expr": "2195.66*theta**3 + 0.00401551*theta**2*v - 41.5105*theta**2 - 0.0229471*theta*v**2 + 0.00227143*theta*v - 16914.5*theta - 7.17175e-5*v**3 + 0.00370525*v**2 - 0.0239671*v + 18148.5*sin(theta) - 629.254*sin(2*theta) - 115.742*cos(theta) + 8.24578*cos(2*theta) + 107.442",
+      "val_err": 0.013488696535097768,
+      "ops": 41
+    },
+    {
+      "method": "SINDy",
+      "setting": "threshold 0.001",
+      "expr": "2196.24*theta**3 - 41.8845*theta**2 - 0.0229898*theta*v**2 - 16919.0*theta + 0.00372457*v**2 - 0.024163*v + 18153.4*sin(theta) - 629.426*sin(2*theta) - 116.788*cos(theta) + 8.32155*cos(2*theta) + 108.413",
+      "val_err": 0.025061129722566276,
+      "ops": 31
+    },
+    {
+      "method": "SINDy",
+      "setting": "threshold 0.003",
+      "expr": "2194.78*theta**3 - 35.1115*theta**2 - 0.023006*theta*v**2 - 16907.7*theta - 0.0241945*v + 18141.2*sin(theta) - 628.985*sin(2*theta) - 97.9209*cos(theta) + 7.02671*cos(2*theta) + 90.9048",
+      "val_err": 0.01970302780245067,
+      "ops": 28
+    },
+    {
+      "method": "SINDy",
+      "setting": "threshold 0.01",
+      "expr": "2043.43*theta**3 - 37.9784*theta**2 - 15744.7*theta + 16893.2*sin(theta) - 586.698*sin(2*theta) - 105.93*cos(theta) + 7.6083*cos(2*theta) + 98.339",
+      "val_err": 0.02783389663581258,
+      "ops": 22
+    },
+    {
+      "method": "SINDy",
+      "setting": "threshold 0.03",
+      "expr": "2043.43*theta**3 - 37.9784*theta**2 - 15744.7*theta + 16893.2*sin(theta) - 586.698*sin(2*theta) - 105.93*cos(theta) + 7.6083*cos(2*theta) + 98.339",
+      "val_err": 0.02783389663581258,
+      "ops": 22
+    },
+    {
+      "method": "SINDy",
+      "setting": "threshold 0.1",
+      "expr": "2043.43*theta**3 - 37.9784*theta**2 - 15744.7*theta + 16893.2*sin(theta) - 586.698*sin(2*theta) - 105.93*cos(theta) + 7.6083*cos(2*theta) + 98.339",
+      "val_err": 0.02783389663581258,
+      "ops": 22
+    },
+    {
+      "method": "known form",
+      "setting": "least squares",
+      "expr": "-0.0243004*v - 24.3054*sin(theta)",
+      "val_err": 0.004655134946256311,
+      "ops": 5
+    },
+    {
+      "method": "known form + drag",
+      "setting": "least squares",
+      "expr": "-0.00366446*v*Abs(v) - 0.0112159*v - 24.3054*sin(theta)",
+      "val_err": 0.005686646684192195,
+      "ops": 9
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_row0",
+      "expr": "0",
+      "val_err": 13.034414473159543,
+      "ops": 0
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row0",
+      "expr": "-0.363492528359*pi",
+      "val_err": 18.531859499266666,
+      "ops": 2
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row1",
+      "expr": "-theta*exp(pi) + theta - 0.005799533956",
+      "val_err": 0.05812194376470193,
+      "ops": 4
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row2",
+      "expr": "-22.382688532279*theta",
+      "val_err": 0.0293864640433749,
+      "ops": 2
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row3",
+      "expr": "-theta - exp(pi)*sin(theta) - 0.007994556588",
+      "val_err": 0.041439911740685405,
+      "ops": 6
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row4",
+      "expr": "-24.253129186948*sin(theta)",
+      "val_err": 0.03745936620955298,
+      "ops": 3
+    },
+    {
+      "method": "AI Feynman",
+      "setting": "aifeynman_branch0_row5",
+      "expr": "-23.760328172197*theta*cos(theta*exp(-cos(theta)))",
+      "val_err": 0.025971278581938373,
+      "ops": 7
+    }
+  ],
+  "chosen": {
+    "SINDy": {
+      "expr": "2195.66*theta**3 + 0.00401551*theta**2*v - 41.5105*theta**2 - 0.0229471*theta*v**2 + 0.00227143*theta*v - 16914.5*theta - 7.17175e-5*v**3 + 0.00370525*v**2 - 0.0239671*v + 18148.5*sin(theta) - 629.254*sin(2*theta) - 115.742*cos(theta) + 8.24578*cos(2*theta) + 107.442",
+      "setting": "threshold 0.0",
+      "val_err": 0.013488696535097768,
+      "test_err": {
+        "exp2": Infinity
+      }
+    },
+    "known form": {
+      "expr": "-0.0243004*v - 24.3054*sin(theta)",
+      "setting": "least squares",
+      "val_err": 0.004655134946256311,
+      "test_err": {
+        "exp2": 0.01876947754422593
+      }
+    },
+    "known form + drag": {
+      "expr": "-0.00366446*v*Abs(v) - 0.0112159*v - 24.3054*sin(theta)",
+      "setting": "least squares",
+      "val_err": 0.005686646684192195,
+      "test_err": {
+        "exp2": 0.04505093723587197
+      }
+    },
+    "AI Feynman": {
+      "expr": "-22.382688532279*theta",
+      "setting": "aifeynman_branch0_row2",
+      "val_err": 0.0293864640433749,
+      "test_err": {
+        "exp2": 0.9424229914448844
+      }
+    }
+  },
+  "smoothing_floor": {
+    "exp2": 0.0007508985886410788
+  }
+}

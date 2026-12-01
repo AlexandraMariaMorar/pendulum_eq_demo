@@ -1,0 +1,34 @@
+{
+  "method": "aifeynman",
+  "status": "ok",
+  "fit_time": 1092.652,
+  "message": "1 candidates",
+  "settings": {
+    "threads": 1,
+    "bf_try_time": 30,
+    "ops_file": "14ops.txt",
+    "polyfit_deg": 3,
+    "nn_epochs": 500,
+    "test_percentage": 20,
+    "model_seed": 0,
+    "input_name": "data.txt"
+  },
+  "python_path": ".venv-aifeynman/bin/python",
+  "budget_seconds": 7200,
+  "input": {
+    "input_file": "input/data.txt",
+    "columns": [
+      "theta",
+      "v",
+      "y"
+    ],
+    "variable_map": {
+      "x0": "theta",
+      "x1": "v"
+    },
+    "rows": 258,
+    "train_hash": "e5524daa0e6c564e314f288b2b5d57ce7afa9c1810dfb1e2d965ae20d8bc0786"
+  },
+  "returncode": 0,
+  "timed_out": false
+}
