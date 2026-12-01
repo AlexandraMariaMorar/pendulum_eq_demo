@@ -6,6 +6,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 from pendulum_lab import data
@@ -29,6 +30,27 @@ def tick_labels(df, conds, by):
     return [f"{r.noise * 100:g}%" if by == "noise" else str(r.n) for r in rows]
 
 
+def mark(ax, x, y, run, color, size=90):
+    """Marker shape = what the run found: filled = exact law, ring = right terms but a or b
+    off by more than 5%, x = different terms."""
+    if run.recovered:
+        ax.scatter(x, y, s=size, color=color, zorder=3)
+    elif run.structure == "established":
+        ax.scatter(x, y, s=size, facecolor="none", edgecolor=color, linewidth=2, zorder=3)
+    else:
+        ax.scatter(x, y, s=size * 0.78, marker="x", color=color, linewidth=2, zorder=3)
+
+
+def outcome_legend(markersize=9):
+    """Legend entries for the three marker shapes, in grey because they mean the same for both methods."""
+    return [Line2D([], [], ls="", marker="o", color=GREY, markersize=markersize,
+                   label="recovered: right terms, a and b within 5%"),
+            Line2D([], [], ls="", marker="o", markerfacecolor="none", markeredgecolor=GREY,
+                   markeredgewidth=2, markersize=markersize, label="right terms, a or b off by more than 5%"),
+            Line2D([], [], ls="", marker="x", color=GREY, markeredgewidth=2, markersize=markersize - 1,
+                   label="different terms (extra or missing)")]
+
+
 def recovery(df):
     """One marker per run: did it find the exact equation, and if not, how did it miss?"""
     fig, axes = plt.subplots(1, 2, figsize=(10, 2.9), sharey=True)
@@ -37,25 +59,13 @@ def recovery(df):
             for i, c in enumerate(conds):
                 runs = df[(df.condition == c) & (df.method == m)].sort_values("seed")
                 for j, r in enumerate(runs.itertuples()):
-                    x = i + (j - 1) * 0.22
-                    if r.recovered:
-                        ax.scatter(x, row, s=90, color=COLORS[m])
-                    elif r.structure == "established":
-                        ax.scatter(x, row, s=90, facecolor="none", edgecolor=COLORS[m], linewidth=2)
-                    else:
-                        ax.scatter(x, row, s=70, marker="x", color=COLORS[m], linewidth=2)
+                    mark(ax, i + (j - 1) * 0.22, row, r, COLORS[m])
         ax.set_xticks(range(len(conds)), tick_labels(df, conds, by))
         ax.set_yticks([0, 1], [NAMES["aifeynman"], NAMES["sindy"]])
         ax.set_ylim(-0.6, 1.6)
         ax.set_xlim(-0.6, len(conds) - 0.4)
         ax.set_title(title, loc="left", fontsize=11)
-    marks = [Line2D([], [], ls="", marker="o", color=GREY, markersize=9,
-                    label="recovered: right terms, a and b within 5%"),
-             Line2D([], [], ls="", marker="o", markerfacecolor="none", markeredgecolor=GREY,
-                    markeredgewidth=2, markersize=9, label="right terms, a or b off by more than 5%"),
-             Line2D([], [], ls="", marker="x", color=GREY, markeredgewidth=2, markersize=8,
-                    label="different terms (extra or missing)")]
-    fig.legend(handles=marks, loc="lower center", ncol=3, frameon=False, fontsize=9)
+    fig.legend(handles=outcome_legend(), loc="lower center", ncol=3, frameon=False, fontsize=9)
     fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(OUT / "recovery.png", dpi=160)
     plt.close(fig)
@@ -143,6 +153,46 @@ def equation_size(df, true_size):
     plt.close(fig)
 
 
+def slide_simulated(df, true, threshold):
+    """Slide figure (16:9): SINDy and AI Feynman side by side.
+    Height = swing error of each run, marker shape = what equation it found."""
+    with plt.rc_context({"font.size": 15}):
+        fig, axes = plt.subplots(2, 2, figsize=(13.33, 7.5), sharey=True)
+        for col, m in enumerate(["sindy", "aifeynman"]):
+            runs_m = df[df.method == m]
+            for row, (conds, by, title) in enumerate(PANELS):
+                ax = axes[row, col]
+                ax.axhspan(threshold, 1.5 * threshold, color="#f0efec", zorder=0)
+                ax.axhline(threshold, color=GREY, lw=1, ls="--")
+                for i, c in enumerate(conds):
+                    runs = runs_m[runs_m.condition == c].sort_values("seed")
+                    for j, r in enumerate(runs.itertuples()):
+                        mark(ax, i + (j - 1) * 0.18, r.mean_angle_error, r, COLORS[m], size=110)
+                ax.set_xticks(range(len(conds)), tick_labels(df, conds, by))
+                ax.set_xlim(-0.5, len(conds) - 0.5)
+                ax.set_ylim(-0.004, 1.5 * threshold)          # a little below 0 so markers at 0 show whole
+                ax.set_xlabel(title, fontsize=13, color=GREY)
+            med = runs_m.fit_time.median()
+            time = f"{med:.3f} s" if med < 60 else f"{med / 60:.0f} min"
+            axes[0, col].set_title(NAMES[m], loc="left", fontsize=24, fontweight="bold", pad=36)
+            axes[0, col].text(0, 1.05, f"exact law {int(runs_m.recovered.sum())}/{len(runs_m)}  ·  "
+                                       f"good swings {int(runs_m.success.sum())}/{len(runs_m)}  ·  "
+                                       f"fit {time}",
+                              transform=axes[0, col].transAxes, fontsize=14)
+        for ax in axes[:, 0]:
+            ax.set_ylabel("swing error")
+        fail = Patch(facecolor="#f0efec", edgecolor=GREY, linestyle="--", label=f"fails: swing error above {threshold:g}")
+        fig.legend(handles=outcome_legend(11) + [fail], loc="upper left", bbox_to_anchor=(0.075, 0.995),
+                   ncol=2, frameon=False, fontsize=12)
+        fig.text(0.08, 0.015, f"Simulated swings of θ″ = −{true['a']:g} sin θ − {true['b']:g} θ′ with Gaussian "
+                              "noise on the acceleration. One marker per run, 3 seeds per setting.\n"
+                              "Swing error: predicted vs true swing from 4 starting positions never used "
+                              "in training (0 = perfect).", fontsize=12, color=GREY, linespacing=1.5)
+        fig.subplots_adjust(left=0.08, right=0.98, top=0.74, bottom=0.16, hspace=0.42, wspace=0.1)
+        fig.savefig(OUT / "slide_simulated.png", dpi=150)
+        plt.close(fig)
+
+
 def main():
     df = pd.read_csv("results/summary.csv")
     cfg = data.load_config("configs/experiment.yaml")
@@ -155,7 +205,8 @@ def main():
     fit_time(df, budget)
     acceleration_error(df)
     equation_size(df, true_size)
-    print(f"wrote 5 figures to {OUT}/")
+    slide_simulated(df, true, cfg["evaluation"]["success_angle_error"])
+    print(f"wrote 6 figures to {OUT}/")
 
 
 
