@@ -317,5 +317,197 @@
         "x1": "v"
       }
     }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row0",
+    "raw_expression": "0.052359276094*pi",
+    "expression": "0.052359276094*pi",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 44.25,
+      "mdl_loss": 30.34,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row1",
+    "raw_expression": "0.108282484864+(-x0)",
+    "expression": "0.108282484864+(-theta)",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 46.3,
+      "mdl_loss": 29.88,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row2",
+    "raw_expression": "-0.008466248913+(x0*(-pi))",
+    "expression": "-0.008466248913+(theta*(-pi))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 50.62,
+      "mdl_loss": 27.8,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row3",
+    "raw_expression": "-3.645704888737*x0",
+    "expression": "-3.645704888737*theta",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 53.13,
+      "mdl_loss": 27.49,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row4",
+    "raw_expression": "3.953206539904*(-sin(x0))",
+    "expression": "3.953206539904*(-sin(theta))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 56.49,
+      "mdl_loss": 27.11,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row5",
+    "raw_expression": "-4.001400400847*sin((x0+(x1/exp(pi))))",
+    "expression": "-4.001400400847*sin((theta+(v/exp(pi))))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 75.51,
+      "mdl_loss": 25.38,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row6",
+    "raw_expression": "-0.172980552890*(x1+(exp(pi)*sin(x0)))",
+    "expression": "-0.172980552890*(v+(exp(pi)*sin(theta)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 109.6,
+      "mdl_loss": 24.86,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
+  },
+  {
+    "candidate_id": "aifeynman_branch0_row7",
+    "raw_expression": "-0.180744755394*(x1+(sin(x0)*(exp(pi)-1)))",
+    "expression": "-0.180744755394*(v+(sin(theta)*(exp(pi)-1)))",
+    "method_settings": {
+      "threads": 1,
+      "bf_try_time": 30,
+      "ops_file": "14ops.txt",
+      "polyfit_deg": 3,
+      "nn_epochs": 500,
+      "test_percentage": 20,
+      "model_seed": 1814710055,
+      "input_name": "data.txt"
+    },
+    "diagnostics": {
+      "source": "first Pareto front in stdout.log (untransformed data)",
+      "complexity_bits": 110.73,
+      "mdl_loss": 24.7,
+      "variable_map": {
+        "x0": "theta",
+        "x1": "v"
+      }
+    }
   }
 ]

@@ -45,6 +45,10 @@ def summary_row(cfg, condition, seed, method):
     for key in ["expression", "structure", "a", "b", "a_error", "b_error", "recovered",
                 "acceleration_error", "mean_angle_error", "success"]:
         row[key] = ev.get(key)
+    selection = read(RESULTS / rid / "selection.json")
+    chosen = [c for c in selection.get("candidates", []) if c["selected"]]
+    row["complexity"] = chosen[0]["complexity"] if chosen else None
+
     for i, t in enumerate(ev.get("trajectories", []), start=1):
         row[f"angle_error_{i}"] = t["angle_error"]
     for key in ["fit_time", "selection_time", "evaluation_time"]:

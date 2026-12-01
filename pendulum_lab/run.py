@@ -3,6 +3,7 @@
     python -m pendulum_lab.run pilot     # c00, seed 999, both methods, pilot states
     python -m pendulum_lab.run batch     # all 42 benchmark runs, real test set
     python -m pendulum_lab.run reevaluate  # redo only the evaluation of finished batch runs
+    python -m pendulum_lab.run reselect    # AI Feynman: re-read saved output, redo selection + evaluation
 
 Finished runs are skipped, so running the same command again resumes.
 """
@@ -101,6 +102,10 @@ def main():
         for condition, seed, method in planned_runs(cfg):
             reevaluate(cfg, condition, seed, method, "data/benchmark",
                        "data/benchmark/test.npz", "results/benchmark")
+    elif mode == "reselect":
+        for condition, seed, method in planned_runs(cfg):
+            reselect(cfg, condition, seed, method, "data/benchmark",
+                     "data/benchmark/test.npz", "results/benchmark")
     else:
         print(__doc__)
 
@@ -114,6 +119,31 @@ def reevaluate(cfg, condition, seed, method, data_dir, test_path, out_root):
     expression = next(r["expression"] for r in selection["candidates"] if r["selected"])
     evaluate(expression, test_path, meta["scale_s"], cfg, out / "evaluation.json")
     print(f"re-evaluated {out.name}")
+
+
+def reselect(cfg, condition, seed, method, data_dir, test_path, out_root):
+    """AI Feynman runs only: re-read the saved fit output (no refit), then redo selection and evaluation."""
+    if method != "aifeynman":
+        return
+    out = Path(out_root) / contracts.run_id(condition, method, seed)
+    folder = Path(data_dir) / condition / f"seed{seed}"
+    meta = json.loads((folder / "metadata.json").read_text())
+    aifeynman_adapter.rebuild_candidates(out / "fit")
+    selection = run_selection(out / "fit" / "candidates.json", folder / "validation.npz",
+                              cfg["selection"], out / "selection.json")
+    record = json.loads((out / "record.json").read_text())
+    record["selected_candidate_id"] = selection["selected_candidate_id"]
+    record["evaluation_status"] = "not_run"
+    if selection["selected_candidate_id"] is not None:
+        expression = next(r["expression"] for r in selection["candidates"] if r["selected"])
+        try:
+            evaluate(expression, test_path, meta["scale_s"], cfg, out / "evaluation.json")
+            record["evaluation_status"] = "ok"
+        except contracts.ContractError as exc:
+            record["evaluation_status"] = f"error: {exc}"
+    contracts.write_json_atomic(out / "record.json", contracts.check_run_record(record))
+    print(f"re-selected {out.name}: {selection['selected_candidate_id']}")
+
 
 if __name__ == "__main__":
     main()
